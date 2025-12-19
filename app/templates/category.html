@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ categories.get(category, category) }}</h2>
+<ul class="list">
+  {% for item in items %}
+    <li>
+      <a href="{{ url_for('main.item_page', item_id=item.id) }}">{{ item.title }}</a>
+      <small>· {{ cities.get(item.city, item.city) }}</small>
+    </li>
+  {% else %}
+    <li>아직 글이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

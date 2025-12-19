@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title if title else "SindeokTripJapan" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <span class="brand-mark">SJ</span>
+        <span class="brand-text">
+          <strong>SindeokTripJapan</strong>
+          <small>경험 기반 일본 여행 통합 가이드</small>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a href="{{ url_for('main.category_page', category='airport') }}">공항→시내</a>
+        <a href="{{ url_for('main.category_page', category='rail') }}">전철</a>
+        <a href="{{ url_for('main.category_page', category='spot') }}">관광</a>
+        <a href="{{ url_for('main.category_page', category='donki') }}">돈키</a>
+        <a href="{{ url_for('main.category_page', category='shinkansen') }}">신칸센</a>
+        <a href="{{ url_for('main.category_page', category='driving') }}">운전</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="{{ url_for('main.admin_new_form') }}">✍️ 글쓰기</a>
+      </div>
+    </div>
+
+    <div class="header-search">
+      <form class="search" action="{{ url_for('main.search') }}" method="get">
+        <input name="q" placeholder="검색: 나리타, 하네다, 신주쿠, 돈키, 신칸센…" value="{{ request.args.get('q','') }}">
+        <button class="btn btn-primary" type="submit">검색</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <small>© SindeokTripJapan · School Project</small>
+      <small class="muted">Made with Flask</small>
+    </div>
+  </footer>
+</body>
+</html>

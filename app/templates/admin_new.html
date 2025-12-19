@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>글쓰기(간단 관리자)</h2>
+<form method="post"
+      action="{% if item %}{{ url_for('main.admin_edit_post', item_id=item.id) }}{% else %}{{ url_for('main.admin_new_post') }}{% endif %}"
+      class="card">
+  <label>도시</label>
+  <select name="city" required>
+  {% for k,v in cities.items() %}
+    <option value="{{k}}" {% if item and item.city==k %}selected{% endif %}>{{v}}</option>
+  {% endfor %}
+</select>
+
+  <label>카테고리</label>
+  <select name="category" required>
+    {% for k,v in categories.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}
+  </select>
+
+  <label>제목</label>
+  <input name="title" required value="{{ item.title if item else '' }}">
+
+
+  <label>요약</label>
+  <input name="summary" placeholder="한 줄 요약(선택)">
+
+  <label>태그</label>
+  <input name="tags" placeholder="예: 나리타,스카이라이너,신주쿠">
+
+  <label>본문</label>
+  <textarea name="body" rows="12" required>{{ item.body if item else '' }}</textarea>
+
+  
+  <button type="submit">저장</button>
+</form>
+{% endblock %}

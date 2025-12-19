@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card">
+  <h1 class="article-title">{{ item.title }}</h1>
+  <div class="article-meta">
+    {{ city_label }} · {{ category_label }} · {{ item.created_at.strftime('%Y-%m-%d') }}
+  </div>
+
+  {% if item.summary %}
+    <div class="article-summary">{{ item.summary }}</div>
+  {% endif %}
+
+  <div class="article-body">
+    {{ item.body | replace('\n','<br>') | safe }}
+  </div>
+
+  {% if item.tag_list() %}
+    <div class="badges" style="margin-top:16px;">
+      {% for t in item.tag_list() %}
+        <span class="badge">#{{ t }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

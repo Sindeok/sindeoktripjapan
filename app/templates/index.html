@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="grid">
+  <section class="col-8">
+    <div class="card">
+      <span class="kicker"><span class="dot"></span> 운영자 실방문 기반</span>
+      <h1>일본 여행 통합 가이드</h1>
+      <p class="muted">
+        공항→시내 · 전철 · 관광지 · 돈키호테 · 신칸센(일부) · 운전/고속도로까지
+        “검색하면 나오는 얘기” 말고, 실제 체감으로 정리합니다.
+      </p>
+      <div class="badges">
+        <span class="badge">도쿄 4회</span>
+        <span class="badge">삿포로 2회</span>
+        <span class="badge">부산→후쿠오카 선적/라이딩</span>
+      </div>
+    </div>
+
+    <div style="height:14px;"></div>
+
+    <div class="card">
+      <h2>최근 작성한 글</h2>
+      <ul class="list">
+        {% for item in latest %}
+          <li class="item-row">
+            <div class="item-main">
+              <div class="item-title">
+                <a href="{{ url_for('main.item_page', item_id=item.id) }}">{{ item.title }}</a>
+              </div>
+              <div class="item-meta">
+                {{ cities.get(item.city, item.city) }} · {{ categories.get(item.category, item.category) }} · {{ item.created_at.strftime('%Y-%m-%d') }}
+              </div>
+              {% if item.summary %}<div class="item-hint">{{ item.summary }}</div>{% endif %}
+            </div>
+          </li>
+        {% else %}
+          <li class="item-row"><div class="item-main"><div class="item-title">아직 글이 없습니다. “글쓰기”에서 추가해보세요.</div></div></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <aside class="col-4">
+    <div class="card">
+      <h3>도시별</h3>
+      <ul class="list">
+        {% for k,v in cities.items() %}
+          <li class="item-row">
+            <div class="item-main">
+              <div class="item-title"><a href="{{ url_for('main.city_page', city=k) }}">{{ v }}</a></div>
+              <div class="item-meta">내가 정리한 글 모아보기</div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div style="height:14px;"></div>
+
+    <div class="card">
+      <h3>주제별</h3>
+      <ul class="list">
+        {% for k,v in categories.items() %}
+          <li class="item-row">
+            <div class="item-main">
+              <div class="item-title"><a href="{{ url_for('main.category_page', category=k) }}">{{ v }}</a></div>
+              <div class="item-meta">필터링해서 한 번에 보기</div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>
+
+{% endblock %}
